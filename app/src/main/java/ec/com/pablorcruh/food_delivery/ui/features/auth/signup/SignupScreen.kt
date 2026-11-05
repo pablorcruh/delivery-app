@@ -35,91 +35,92 @@ import ec.com.pablorcruh.food_delivery.ui.theme.Orange
 fun SignupScreen(){
     Box(
         modifier = Modifier.fillMaxSize()
-    )
-    Image(
-        painter = painterResource(R.drawable.ic_auth_bg),
-        contentDescription = null,
-        contentScale = ContentScale.FillBounds
-    )
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
     ){
-        Box(
-            modifier = Modifier.weight(1f)
+        Image(
+            painter = painterResource(R.drawable.ic_auth_bg),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds
         )
-        Text(
-            modifier = Modifier.fillMaxWidth(),
-            text=stringResource(R.string.sign_up),
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.size(20.dp))
-        FoodHubTextField(
-            value = "",
-            onValueChange = {},
-            label = {
-                Text(text = stringResource(id = R.string.full_name),
-                    color = Color.Gray)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation = PasswordVisualTransformation()
-        )
-        FoodHubTextField(
-            value = "",
-            onValueChange = {},
-            label = {
-                Text(text = stringResource(id = R.string.email),
-                    color = Color.Gray)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation = PasswordVisualTransformation()
-        )
-        FoodHubTextField(
-            value = "",
-            onValueChange = {},
-            label = {
-                Text(text = stringResource(id = R.string.password),
-                    color = Color.Gray)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation = PasswordVisualTransformation(),
-            trailingIcon = {
-                Image(
-                    painter = painterResource(R.drawable.ic_eye),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ){
+            Box(
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                modifier = Modifier.fillMaxWidth(),
+                text=stringResource(R.string.sign_up),
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.size(20.dp))
+            FoodHubTextField(
+                value = "",
+                onValueChange = {},
+                label = {
+                    Text(text = stringResource(id = R.string.full_name),
+                        color = Color.Gray)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                visualTransformation = PasswordVisualTransformation()
+            )
+            FoodHubTextField(
+                value = "",
+                onValueChange = {},
+                label = {
+                    Text(text = stringResource(id = R.string.email),
+                        color = Color.Gray)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                visualTransformation = PasswordVisualTransformation()
+            )
+            FoodHubTextField(
+                value = "",
+                onValueChange = {},
+                label = {
+                    Text(text = stringResource(id = R.string.password),
+                        color = Color.Gray)
+                },
+                modifier = Modifier.fillMaxWidth(),
+                visualTransformation = PasswordVisualTransformation(),
+                trailingIcon = {
+                    Image(
+                        painter = painterResource(R.drawable.ic_eye),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+            )
+            Spacer(
+                modifier = Modifier.size(16.dp)
+            )
+            Button(
+                modifier = Modifier.height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Orange),
+                onClick = {}
+            ) {
+                Text(
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                    text = stringResource(R.string.sign_up)
                 )
             }
-        )
-        Spacer(
-            modifier = Modifier.size(16.dp)
-        )
-        Button(
-            modifier = Modifier.height(48.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Orange),
-            onClick = {}
-        ) {
+            Spacer(modifier = Modifier.size(16.dp))
             Text(
-                modifier = Modifier.padding(horizontal = 32.dp),
-                text = stringResource(R.string.sign_up)
+                modifier = Modifier
+                    .padding(8.dp)
+                    .clickable{}
+                    .fillMaxWidth(),
+                textAlign = TextAlign.Center,
+                text = stringResource(id = R.string.you_already_have_an_account)
+            )
+            GroupSocialButtons(
+                color = Color.Black,
+                onGoogleClick = {},
+                onFacebookClick = {}
             )
         }
-        Spacer(modifier = Modifier.size(16.dp))
-        Text(
-            modifier = Modifier
-                .padding(8.dp)
-                .clickable{}
-                .fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            text = stringResource(id = R.string.you_already_have_an_account)
-        )
-        GroupSocialButtons(
-            color = Color.Black,
-            onGoogleClick = {},
-            onFacebookClick = {}
-        )
     }
 }
 
