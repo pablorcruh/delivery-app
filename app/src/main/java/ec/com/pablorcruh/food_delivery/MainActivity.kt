@@ -19,11 +19,13 @@ import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import dagger.hilt.android.AndroidEntryPoint
 import ec.com.pablorcruh.food_delivery.ui.features.auth.AuthScreen
+import ec.com.pablorcruh.food_delivery.ui.features.auth.signup.SignupScreen
 import ec.com.pablorcruh.food_delivery.ui.theme.Food_deliveryTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -67,12 +69,12 @@ class MainActivity : ComponentActivity() {
             Food_deliveryTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Box(modifier = Modifier.padding(innerPadding))
-                    AuthScreen()
+                    SignupScreen()
                 }
             }
         }
         CoroutineScope(Dispatchers.IO).launch {
-            delay(3000)
+            delay(3000.milliseconds)
             showSplashScreen = false
         }
     }
