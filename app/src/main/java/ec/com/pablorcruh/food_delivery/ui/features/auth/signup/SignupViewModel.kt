@@ -5,14 +5,12 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import ec.com.pablorcruh.food_delivery.data.models.SignupRequest
 import ec.com.pablorcruh.food_delivery.data.network.FoodApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class SignupViewModel @Inject constructor(
@@ -52,7 +50,7 @@ class SignupViewModel @Inject constructor(
             try{
                 val response = foodApi.signup(
                     SignupRequest(
-                        fullname = fullName.value,
+                        name = fullName.value,
                         email = email.value,
                         password = password.value
                     )
@@ -65,6 +63,12 @@ class SignupViewModel @Inject constructor(
                 e.printStackTrace()
                 _uiState.value = SignupEvent.Error
             }
+        }
+    }
+
+    fun onLoginClicked(){
+        viewModelScope.launch {
+            _navigationEvent.emit(SignupNavigationEvent.NavigateToLogin)
         }
     }
 

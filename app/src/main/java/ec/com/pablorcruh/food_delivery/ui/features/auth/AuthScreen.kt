@@ -34,13 +34,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import ec.com.pablorcruh.food_delivery.R
 import ec.com.pablorcruh.food_delivery.ui.GroupSocialButtons
 import ec.com.pablorcruh.food_delivery.ui.features.components.SocialButton
+import ec.com.pablorcruh.food_delivery.ui.navigation.Login
+import ec.com.pablorcruh.food_delivery.ui.navigation.SignUp
 import ec.com.pablorcruh.food_delivery.ui.theme.Orange
 
 @Composable
-fun AuthScreen(){
+fun AuthScreen(navController: NavController){
     val imageSize = remember{
         mutableStateOf(IntSize.Zero)
     }
@@ -120,7 +124,9 @@ fun AuthScreen(){
             )
             Button(
                 modifier = Modifier.fillMaxWidth(),
-                onClick = {},
+                onClick = {
+                    navController.navigate(SignUp)
+                },
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Gray.copy(alpha =0.5f)),
                 shape = RoundedCornerShape(32.dp),
                 border = BorderStroke(1.dp, Color.White)
@@ -131,7 +137,9 @@ fun AuthScreen(){
             }
             
             TextButton(
-                onClick = {}
+                onClick = {
+                    navController.navigate(Login)
+                }
             ){
                 Text(
                     text = stringResource(R.string.you_already_have_an_account),
@@ -144,6 +152,6 @@ fun AuthScreen(){
 @Preview(showBackground = true)
 @Composable
 fun previewAuthScreen(){
-    AuthScreen()
+    AuthScreen(rememberNavController())
 }
 

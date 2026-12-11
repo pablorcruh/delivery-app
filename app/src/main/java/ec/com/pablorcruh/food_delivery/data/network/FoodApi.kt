@@ -7,6 +7,6 @@ import retrofit2.http.POST
 
 interface FoodApi {
 
-    @POST("/auth/signup")
+    @POST("auth/signup")
     suspend fun signup(@Body request: SignupRequest): AuthResponse
 }

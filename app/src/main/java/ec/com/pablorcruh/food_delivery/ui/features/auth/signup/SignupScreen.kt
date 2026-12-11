@@ -43,14 +43,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import ec.com.pablorcruh.food_delivery.R
 import ec.com.pablorcruh.food_delivery.ui.GroupSocialButtons
 import ec.com.pablorcruh.food_delivery.ui.features.components.FoodHubTextField
+import ec.com.pablorcruh.food_delivery.ui.navigation.AuthScreen
+import ec.com.pablorcruh.food_delivery.ui.navigation.Home
+import ec.com.pablorcruh.food_delivery.ui.navigation.Login
 import ec.com.pablorcruh.food_delivery.ui.theme.Orange
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun SignupScreen(
+    navController: NavController,
     viewModel: SignupViewModel = hiltViewModel()
 ){
     val fullName = viewModel.fullName.collectAsStateWithLifecycle()
@@ -81,11 +87,14 @@ fun SignupScreen(
         viewModel.navigationEvent.collectLatest {event ->
             when(event){
                 is SignupNavigationEvent.NavigateToHome -> {
-                    makeText(
-                        context,
-                        "signup successfull",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    navController.navigate(Home){
+                        popUpTo(AuthScreen){
+                            inclusive = true
+                        }
+                    }
+                }
+                is SignupNavigationEvent.NavigateToLogin -> {
+                    navController.navigate(Login)
                 }
                 else -> {
 
@@ -127,7 +136,6 @@ fun SignupScreen(
                         color = Color.Gray)
                 },
                 modifier = Modifier.fillMaxWidth(),
-                visualTransformation = PasswordVisualTransformation()
             )
             FoodHubTextField(
                 value = email.value,
@@ -139,7 +147,6 @@ fun SignupScreen(
                         color = Color.Gray)
                 },
                 modifier = Modifier.fillMaxWidth(),
-                visualTransformation = PasswordVisualTransformation()
             )
             FoodHubTextField(
                 value = password.value,
@@ -216,5 +223,5 @@ fun SignupScreen(
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignupScreen(){
-    SignupScreen()
+    SignupScreen(rememberNavController())
 }
