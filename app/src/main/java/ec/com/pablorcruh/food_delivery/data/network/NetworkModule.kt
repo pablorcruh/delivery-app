@@ -15,7 +15,7 @@ object NetworkModule {
     @Provides
     fun provideRetrofit(): Retrofit{
         return Retrofit.Builder()
-            .baseUrl("https://192.168.10.10")
+            .baseUrl("https://food-delivery-service.alfacorp.space")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
