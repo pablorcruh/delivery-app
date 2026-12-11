@@ -206,7 +206,9 @@ fun SignupScreen(
             Text(
                 modifier = Modifier
                     .padding(8.dp)
-                    .clickable{}
+                    .clickable{
+                        viewModel.onLoginClicked()
+                    }
                     .fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 text = stringResource(id = R.string.you_already_have_an_account)

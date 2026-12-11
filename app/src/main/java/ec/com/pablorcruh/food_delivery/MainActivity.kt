@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import ec.com.pablorcruh.food_delivery.ui.features.auth.AuthScreen
+import ec.com.pablorcruh.food_delivery.ui.features.auth.login.SignInScreen
 import ec.com.pablorcruh.food_delivery.ui.features.auth.signup.SignupScreen
 import ec.com.pablorcruh.food_delivery.ui.navigation.AuthScreen
 import ec.com.pablorcruh.food_delivery.ui.navigation.Home
@@ -90,7 +91,7 @@ class MainActivity : ComponentActivity() {
                             AuthScreen(navController)
                         }
                         composable<Login>{
-                            Box(modifier = Modifier.fillMaxSize().background(Color.Yellow))
+                            SignInScreen(navController)
                         }
                         composable<Home>{
                             Box(modifier = Modifier.fillMaxSize().background(Color.Green))

@@ -4,7 +4,7 @@
     <string name="welcome">Welcome to</string>
     <string name="foodhub">FoodHub</string>
     <string name="food_hub_desc">Your favorite foods delivered fast at your door</string>
-    <string name="you_already_have_an_account">You already have an account</string>
+    <string name="you_already_have_an_account">You already have an account LOGIN</string>
     <string name="sign_in_with">Signin With</string>
     <string name="signin_with_facebook">Facebook</string>
     <string name="signin_with_google">Google</string>
@@ -12,5 +12,6 @@
     <string name="email">Email</string>
     <string name="full_name">Full Name</string>
     <string name="sign_up">Sign Up</string>
-
+    <string name="sign_in">Sign In</string>
+    <string name="dont_have_account">Do not have account SIGNUP</string>
 </resources>
